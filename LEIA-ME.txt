@@ -1,0 +1,24 @@
+IVY MACRO — projeto-fonte Android
+
+Este pacote contém o código-fonte para abrir no Android Studio.
+Ele ainda NÃO é um APK compilado.
+
+Como gerar:
+1. Instale o Android Studio em um computador.
+2. Abra a pasta IvyMacroProject.
+3. Aguarde a sincronização do Gradle e instale o SDK Android 35 se solicitado.
+4. Use Build > Build Bundle(s) / APK(s) > Build APK(s).
+
+No aparelho:
+1. Instale o APK gerado.
+2. Abra IVY MACRO e toque em ATIVAR ACESSIBILIDADE.
+3. Nas configurações de Acessibilidade, habilite o serviço IVY MACRO.
+4. Volte ao app, informe X e Y em pixels e o intervalo entre ciclos.
+5. Toque em INICIAR. Use PARAR para interromper.
+
+Limitações:
+- O serviço tenta despachar seis gestos com o mesmo ponto de início ao mesmo tempo.
+- O Android ou o aplicativo em primeiro plano pode rejeitar, agrupar ou limitar esses gestos.
+- Coordenadas são pixels da tela e precisam ser ajustadas à resolução/orientação do aparelho.
+- O serviço de acessibilidade tem permissões amplas; habilite apenas se confiar no código.
+- Não há garantia de compatibilidade com jogos ou aplicativos específicos.

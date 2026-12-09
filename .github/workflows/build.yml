@@ -2,22 +2,18 @@
 name: Build IVY MACRO APK
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Extract project ZIP
-        run: |
-          unzip -o IVY_MACRO_projeto_corrigido.zip -d .
-          echo "Project extracted"
 
       - name: Set up Java
         uses: actions/setup-java@v4

@@ -1,4 +1,5 @@
-name: Build Ivy-Macro
+
+name: Build IVY MACRO APK
 
 on:
   push:
@@ -13,17 +14,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: Extract project ZIP
+        run: |
+          unzip -o IVY_MACRO_projeto_corrigido.zip -d .
+          echo "Project extracted"
+
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
-      - name: Build
-        run: gradle build
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK
+        run: sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build APK
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Ivy-Macro
-          path: "**/build/outputs/**/*.apk"
+          name: IVY-MACRO-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          
